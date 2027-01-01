@@ -269,7 +269,7 @@ components:
       oneOf:
         - "$ref": "#/components/schemas/PublicRegistryValidationCallDetails"
         - "$ref": "#/components/schemas/PublicRegistryValidationResponseDetails"
-        - "$ref": "#/components/schemas/ValidateNormalizeAddressDetails" # NO EXTERNAL
+        - "$ref": "#/components/schemas/InformalValidateNormalizeAddressDetails"
         - "$ref": "#/components/schemas/NormalizedAddressDetails"
         - "$ref": "#/components/schemas/NotificationRequestAcceptedDetailsV28"
         - "$ref": "#/components/schemas/RequestRefusedDetailsV27"
@@ -337,6 +337,26 @@ components:
       properties:  # NO EXTERNAL
         categoryType:  # NO EXTERNAL
           type: string # NO EXTERNAL
+
+    InformalValidateNormalizeAddressDetails:
+      x-discriminator-value: "VALIDATE_NORMALIZE_ADDRESSES_REQUEST"  # NO EXTERNAL
+      type: object
+      required:
+        - categoryType  # NO EXTERNAL
+        - analogAddressSource
+      properties:
+        categoryType: # NO EXTERNAL
+          type: string # NO EXTERNAL
+        analogAddressSource:
+          $ref: '#/components/schemas/AnalogAddressSource'
+
+    AnalogAddressSource:
+      type: string
+      description: >
+        Fonte da cui proviene l'indirizzo da ricercare o normalizzare.
+      enum:
+        - SPECIAL
+        - GENERAL
 
     NotificationRequestAcceptedDetailsV28:
       x-discriminator-value: "REQUEST_ACCEPTED" # NO EXTERNAL
