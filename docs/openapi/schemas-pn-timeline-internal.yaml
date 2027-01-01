@@ -268,7 +268,7 @@ components:
       description: The raw event payload that will be different based on the event.
       oneOf:
         - "$ref": "#/components/schemas/PublicRegistryValidationCallDetails"
-        - "$ref": "#/components/schemas/PublicRegistryValidationResponseDetails"
+        - "$ref": "#/components/schemas/InformalPublicRegistryValidationResponseDetails"
         - "$ref": "#/components/schemas/ValidateNormalizeAddressDetails" # NO EXTERNAL
         - "$ref": "#/components/schemas/NormalizedAddressDetails"
         - "$ref": "#/components/schemas/NotificationRequestAcceptedDetailsV28"
@@ -2266,6 +2266,30 @@ components:
                   - ANPR
                   - REGISTRO_IMPRESE
               maxLength: 128
+
+    InformalPublicRegistryValidationResponseDetails:
+      x-discriminator-value: "PUBLIC_REGISTRY_VALIDATION_RESPONSE" # NO EXTERNAL
+      allOf:
+        - $ref: '#/components/schemas/PublicRegistryResponseDetails'
+        - type: object
+          required: # NO EXTERNAL
+            - categoryType # NO EXTERNAL
+          properties:
+            categoryType: # NO EXTERNAL
+              type: string # NO EXTERNAL
+            registry:
+              type: string
+              description: >
+                Rappresenta il registro consultato per ottenere l'indirizzo.
+                Può assumere i seguenti valori:
+                  - ANPR
+                  - REGISTRO_IMPRESE
+              maxLength: 128
+            errorDetails:
+              type: string
+              description: >
+                Dettagli dell'errore riscontrato durante la ricerca dell'indirizzo.
+                Può essere nullo se la ricerca è andata a buon fine.
 
     NotificationStatusHistoryInvalidatedElement:
       description: elenco degli avanzamenti effettuati dal processo di notifica
