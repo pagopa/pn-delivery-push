@@ -353,7 +353,9 @@ components:
     AnalogAddressSource:
       type: string
       description: >
-        Fonte da cui proviene l'indirizzo da ricercare o normalizzare.
+        Fonte da cui proviene l'indirizzo analogico.
+        SPECIAL: fornito dall'ente mittente in fase di sottomissione notifica.
+        GENERAL: fornito da una banca dati nazionale.
       enum:
         - SPECIAL
         - GENERAL
