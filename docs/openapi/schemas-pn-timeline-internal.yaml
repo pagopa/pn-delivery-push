@@ -263,6 +263,7 @@ components:
         - PUBLIC_REGISTRY_CALL
         - PUBLIC_REGISTRY_RESPONSE
         - SEND_COURTESY_MESSAGE
+        - NORMALIZE_ADDRESS_FAILURE
 
     InformalTimelineElementDetailsV1:
       description: The raw event payload that will be different based on the event.
@@ -294,6 +295,7 @@ components:
         - "$ref": "#/components/schemas/PublicRegistryCallDetails"
         - "$ref": "#/components/schemas/SendCourtesyMessageDetails"
         - "$ref": "#/components/schemas/PublicRegistryResponseDetails"
+        - "$ref": "#/components/schemas/NormalizedAddressFailureDetails"
       discriminator:  # NO EXTERNAL
         propertyName: "categoryType"  # NO EXTERNAL
 
@@ -337,6 +339,16 @@ components:
       properties:  # NO EXTERNAL
         categoryType:  # NO EXTERNAL
           type: string # NO EXTERNAL
+
+    AnalogAddressSource:
+      type: string
+      description: >
+        Fonte da cui proviene l'indirizzo analogico.
+        SPECIAL: fornito dall'ente mittente in fase di sottomissione notifica.
+        GENERAL: fornito da una banca dati nazionale.
+      enum:
+        - SPECIAL
+        - GENERAL
 
     NotificationRequestAcceptedDetailsV28:
       x-discriminator-value: "REQUEST_ACCEPTED" # NO EXTERNAL
@@ -2329,3 +2341,26 @@ components:
               $ref: "./schemas-addresses.yaml#/components/schemas/DigitalAddress"
             channel:
               $ref: '#/components/schemas/DigitalNotificationChannel'
+
+    NormalizedAddressFailureDetails:
+      x-discriminator-value: "NORMALIZE_ADDRESS_FAILURE" # NO EXTERNAL
+      type: object
+      required:
+        - categoryType # NO EXTERNAL
+        - recIndex
+        - analogAddressSource
+        - physicalAddress
+        - errorDetails
+      properties:
+        categoryType: # NO EXTERNAL
+          type: string # NO EXTERNAL
+        recIndex:
+           $ref: '#/components/schemas/RecIndex'
+        analogAddressSource:
+          $ref: '#/components/schemas/AnalogAddressSource'
+        physicalAddress:
+          $ref: "./schemas-addresses.yaml#/components/schemas/PhysicalAddress"
+        errorDetails:
+          type: string
+          description:
+            Dettaglio dell'errore che ha portato al fallimento della normalizzazione dell'indirizzo
