@@ -694,6 +694,7 @@
                             <goal>generate</goal>
                         </goals>
                         <configuration>
+                            <!-- TODO: aggiorna commitId -->
                             <inputSpec>
                                 https://raw.githubusercontent.com/pagopa/pn-timeline-service/4b56069df4cd773e9cd799359c7ad553344690f8/docs/openapi/pn-timeline-service-private.yaml
                             </inputSpec>
